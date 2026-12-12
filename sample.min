@@ -1,0 +1,19 @@
+
+# MiniLang Sample Program
+
+LET name = "Tehreem"
+LET marks = 90
+LET bonus = 10
+LET total = marks + bonus
+
+PRINT name
+PRINT marks
+PRINT total
+
+IF total >= 50 THEN
+    PRINT "Pass"
+
+    IF total >= 80 THEN
+        PRINT "Excellent"
+    ENDIF
+ENDIF

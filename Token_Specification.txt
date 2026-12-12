@@ -1,0 +1,57 @@
+
+MINILANG TOKEN SPECIFICATION
+
+1. KEYWORDS
+LET, PRINT, IF, THEN, ENDIF
+
+2. IDENTIFIER
+Pattern: [A-Za-z_][A-Za-z0-9_]*
+Examples: age, marks, total, _value
+
+3. NUMBER
+Pattern: [0-9]+(\.[0-9]+)?
+Examples: 10, 90, 5.5
+
+4. STRING
+Pattern: "([^"\\\n]|\\[nt"\\])*"
+Examples: "Hello", "Tehreem"
+
+5. ARITHMETIC OPERATORS
+PLUS: +
+MINUS: -
+MULTIPLY: *
+DIVIDE: /
+POWER: ^
+
+6. COMPARISON OPERATORS
+EQUAL: ==
+NOT EQUAL: !=
+LESS THAN: <
+GREATER THAN: >
+LESS OR EQUAL: <=
+GREATER OR EQUAL: >=
+
+7. ASSIGNMENT OPERATOR
+ASSIGN: =
+
+8. PARENTHESES
+LEFT: (
+RIGHT: )
+
+9. NEWLINE
+Separates statements.
+
+10. WHITESPACE
+Spaces, tabs and carriage returns are ignored.
+
+11. COMMENTS
+Pattern: #[^\n]*
+Example: # This is a comment
+
+12. ERROR HANDLING
+Invalid characters generate lexical errors.
+Invalid number formats generate errors.
+Unterminated strings generate errors.
+
+NOTE:
+Keywords are case-sensitive and written in uppercase.

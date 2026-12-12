@@ -1,0 +1,38 @@
+
+MINILANG GRAMMAR
+
+Program → NEWLINE* Statement* EOF
+
+Statement → LetStatement
+          | PrintStatement
+          | IfStatement
+
+LetStatement → LET IDENTIFIER = Expression
+
+PrintStatement → PRINT Expression
+
+IfStatement → IF Expression THEN NEWLINE
+              Statement*
+              ENDIF
+
+Expression → Comparison
+
+Comparison → Addition
+             ((== | != | < | > | <= | >=) Addition)*
+
+Addition → Multiplication
+           ((+ | -) Multiplication)*
+
+Multiplication → Unary
+                 ((* | /) Unary)*
+
+Unary → + Unary
+      | - Unary
+      | Power
+
+Power → Primary (^ Unary)?
+
+Primary → NUMBER
+        | STRING
+        | IDENTIFIER
+        | ( Expression )

@@ -1,0 +1,62 @@
+MINILANG INTERPRETER - TEST CASES
+
+TEST 1: Normal Execution
+Input: LET age = 22
+       PRINT age
+Expected Output: 22
+Status: PASS
+
+TEST 2: Lexical Error
+Input: PRINT @
+Expected: Invalid character error
+Status: PASS
+
+TEST 3: Syntax Error
+Input: LET marks =
+Expected: Expected expression error
+Status: PASS
+
+TEST 4: Operator Precedence
+Input: LET result = 10 + 5 * 2
+Expected Output: 20
+Status: PASS
+
+TEST 5: Parentheses
+Input: LET result = (10 + 5) * 2
+Expected Output: 30
+Status: PASS
+
+TEST 6: IF True
+Input: IF marks >= 50 THEN
+       PRINT "Pass"
+       ENDIF
+Expected Output: Pass
+Status: PASS
+
+TEST 7: IF False
+Expected: IF body is skipped
+Status: PASS
+
+TEST 8: Nested IF
+Expected Output: Pass, Excellent
+Status: PASS
+
+TEST 9: String Concatenation
+Expected Output: HelloWorld
+Status: PASS
+
+TEST 10: Division
+Expected Output: 4
+Status: PASS
+
+TEST 11: Division by Zero
+Expected: Division by zero error
+Status: PASS
+
+TEST 12: Undefined Variable
+Expected: Undefined variable error
+Status: PASS
+
+TEST 13: Power Operator
+Expected Output: 8
+Status: PASS

@@ -1,0 +1,18 @@
+Non-terminal	FIRST
+Expression	NUMBER, STRING, IDENTIFIER, (, +, -
+Comparison	NUMBER, STRING, IDENTIFIER, (, +, -
+Addition	NUMBER, STRING, IDENTIFIER, (, +, -
+Multiplication	NUMBER, STRING, IDENTIFIER, (, +, -
+Unary	+, -, NUMBER, STRING, IDENTIFIER, (
+Power	NUMBER, STRING, IDENTIFIER, (
+Primary	NUMBER, STRING, IDENTIFIER, (
+
+FOLLOW sets
+Non-terminal	FOLLOW
+Expression	THEN, ), NEWLINE, EOF
+Comparison	THEN, ), NEWLINE, EOF
+Addition	==, !=, , =, THEN, ), NEWLINE, EOF
+Multiplication	+, -, ==, !=, , =, THEN, ), NEWLINE, EOF
+Unary	*, /, +, -, ==, !=, , =, THEN, ), NEWLINE, EOF
+Power	*, /, +, -, ==, !=, , =, THEN, ), NEWLINE, EOF
+Primary	^, *, /, +, -, ==, !=, , =, THEN, ), NEWLINE, EOF
