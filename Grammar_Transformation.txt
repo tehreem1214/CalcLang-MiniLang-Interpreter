@@ -1,0 +1,43 @@
+MINILANG GRAMMAR TRANSFORMATION
+
+1. ORIGINAL GRAMMAR (WITH LEFT RECURSION)
+
+Expression → Expression + Term
+           | Expression - Term
+           | Term
+
+Term → Term * Factor
+     | Term / Factor
+     | Factor
+
+Factor → NUMBER
+       | IDENTIFIER
+       | ( Expression )
+
+
+2. TRANSFORMED GRAMMAR (WITHOUT LEFT RECURSION)
+
+Expression → Term ExpressionTail
+
+ExpressionTail → + Term ExpressionTail
+               | - Term ExpressionTail
+               | ε
+
+Term → Factor TermTail
+
+TermTail → * Factor TermTail
+         | / Factor TermTail
+         | ε
+
+Factor → NUMBER
+       | IDENTIFIER
+       | ( Expression )
+
+
+3. PURPOSE
+
+Left recursion is removed to make the grammar
+suitable for recursive descent parsing.
+
+The transformed grammar helps the parser
+handle operator precedence correctly.
