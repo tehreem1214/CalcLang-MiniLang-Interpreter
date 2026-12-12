@@ -1,94 +1,70 @@
-# MiniLang Interpreter
-### Compiler Construction PBL Project
 
-## 1. Introduction
-MiniLang is a simple programming language developed using C++17. It works as an interpreter and executes user-written statements.
+# CalcLang - MiniLang Interpreter
 
-## 2. Project Features
+## Project Title
+CalcLang: A Scanner and Recursive-Descent Interpreter for a Calculator Language
+
+## Introduction
+CalcLang is a simple interpreter developed in C++.
+It reads MiniLang statements, identifies tokens, parses expressions, and executes instructions.
+
+## Features
 - Lexical Analysis (Scanner)
-- Syntax Analysis (Parser)
-- Recursive Descent Parsing
-- Arithmetic Operations (+, -, *, /, ^)
-- Comparison Operators (==, !=, >, <, >=, <=)
-- Variables and Assignment
-- PRINT Statements
+- Token Recognition
+- Recursive Descent Parser
+- Arithmetic Operations
+- Operator Precedence
+- Parentheses Support
+- Variables and Symbol Table
 - IF Conditions
-- Nested IF Conditions
-- String Handling and Concatenation
-- Error Handling
-- Symbol Table for storing variables
+- String and Number Support
+- Lexical, Syntax, and Runtime Error Handling
 
-## 3. Technologies Used
-- Programming Language: C++
-- Standard: C++17
-- Compiler: G++
-- Editor: Visual Studio Code
+## Technologies
+- C++
+- C++17
+- Visual Studio Code
+- GCC Compiler
 
-## 4. How to Compile
-
-Open the project folder in VS Code terminal and run:
+## How to Compile
+Open the project folder in the terminal and run:
 
 ```bash
 g++ -std=c++17 main.cpp -o main.exe
 ```
 
-## 5. How to Run
+## How to Run
 
 ```bash
 .\main.exe
 ```
 
-Enter MiniLang statements and type `RUN` on a new line to execute the program.
-
-Type `END` to exit.
-
-## 6. Example Program
+## Sample Program
 
 ```text
-LET name = "Tehreem"
-LET marks = 90
-LET bonus = 10
-LET total = marks + bonus
-
-PRINT name
-PRINT total
-
-IF total >= 50 THEN
-    PRINT "Pass"
-    IF total >= 80 THEN
-        PRINT "Excellent"
-    ENDIF
-ENDIF
-
+LET a = 10
+LET b = 5
+LET result = a + b * 2
+PRINT result
 RUN
 ```
 
-## 7. Expected Output
+## Expected Output
 
 ```text
-Tehreem
-100
-Pass
-Excellent
+20
 ```
 
-## 8. Error Handling
-The interpreter detects:
-- Invalid characters (Lexical Errors)
-- Invalid syntax (Syntax Errors)
-- Division by zero
-- Undefined variables
+## Project Files
+- main.cpp
+- sample.min
+- Token_Specification.txt
+- DFA_Transition_Diagram.txt
+- Grammar.txt
+- Grammar_Transformation.txt
+- FIRST_FOLLOW.txt
+- Test_Cases.txt
+- MiniLang_Flowchart.md
 
-## 9. Project Files
-
-- `main.cpp` — Main C++ source code
-- `main.exe` — Compiled executable
-- `Token_Specification.txt` — Token details
-- `DFA_Transition_Diagram.txt` — Scanner transition design
-- `Grammar.txt` — Language grammar
-- `FIRST_FOLLOW.txt` — FIRST and FOLLOW sets
-- `Test_Cases.txt` — Testing documentation
-
-## 10. Conclusion
-
-MiniLang demonstrates the basic working of a programming language interpreter, including scanning, parsing, expression evaluation, variable storage, and error handling.
+## Conclusion
+This project demonstrates the basic compiler workflow, including scanning, parsing, and interpretation using C++.

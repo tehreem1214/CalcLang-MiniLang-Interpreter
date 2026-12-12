@@ -1,38 +1,68 @@
 
 MINILANG GRAMMAR
 
-Program → NEWLINE* Statement* EOF
+1. PROGRAM STRUCTURE
+
+Program → NEWLINE* StatementSequence EOF
+
+StatementSequence → Statement NEWLINE* StatementSequence
+                  | ε
+
+2. STATEMENTS
 
 Statement → LetStatement
           | PrintStatement
           | IfStatement
 
-LetStatement → LET IDENTIFIER = Expression
+LetStatement → LET IDENT = Expression
 
 PrintStatement → PRINT Expression
 
-IfStatement → IF Expression THEN NEWLINE
-              Statement*
+IfStatement → IF Expression THEN NEWLINE NEWLINE*
+              IfBody
               ENDIF
+
+IfBody → Statement NEWLINE NEWLINE* IfBody
+       | ε
+
+3. EXPRESSIONS
 
 Expression → Comparison
 
-Comparison → Addition
-             ((== | != | < | > | <= | >=) Addition)*
+Comparison → Addition ComparisonTail
 
-Addition → Multiplication
-           ((+ | -) Multiplication)*
+ComparisonTail → ComparisonOperator Addition ComparisonTail
+               | ε
 
-Multiplication → Unary
-                 ((* | /) Unary)*
+ComparisonOperator → ==
+                    | !=
+                    | <
+                    | >
+                    | <=
+                    | >=
+
+Addition → Multiplication AdditionTail
+
+AdditionTail → + Multiplication AdditionTail
+             | - Multiplication AdditionTail
+             | ε
+
+Multiplication → Unary MultiplicationTail
+
+MultiplicationTail → * Unary MultiplicationTail
+                   | / Unary MultiplicationTail
+                   | ε
 
 Unary → + Unary
       | - Unary
       | Power
 
-Power → Primary (^ Unary)?
+Power → Primary PowerTail
+
+PowerTail → ^ Unary
+          | ε
 
 Primary → NUMBER
         | STRING
-        | IDENTIFIER
+        | IDENT
         | ( Expression )

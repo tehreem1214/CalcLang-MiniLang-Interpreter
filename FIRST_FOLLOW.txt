@@ -1,18 +1,89 @@
-Non-terminal	FIRST
-Expression	NUMBER, STRING, IDENTIFIER, (, +, -
-Comparison	NUMBER, STRING, IDENTIFIER, (, +, -
-Addition	NUMBER, STRING, IDENTIFIER, (, +, -
-Multiplication	NUMBER, STRING, IDENTIFIER, (, +, -
-Unary	+, -, NUMBER, STRING, IDENTIFIER, (
-Power	NUMBER, STRING, IDENTIFIER, (
-Primary	NUMBER, STRING, IDENTIFIER, (
 
-FOLLOW sets
-Non-terminal	FOLLOW
-Expression	THEN, ), NEWLINE, EOF
-Comparison	THEN, ), NEWLINE, EOF
-Addition	==, !=, , =, THEN, ), NEWLINE, EOF
-Multiplication	+, -, ==, !=, , =, THEN, ), NEWLINE, EOF
-Unary	*, /, +, -, ==, !=, , =, THEN, ), NEWLINE, EOF
-Power	*, /, +, -, ==, !=, , =, THEN, ), NEWLINE, EOF
-Primary	^, *, /, +, -, ==, !=, , =, THEN, ), NEWLINE, EOF
+MINILANG FIRST AND FOLLOW SETS
+
+1. FIRST SETS
+
+FIRST(Program) = {NEWLINE, LET, PRINT, IF, EOF}
+
+FIRST(StatementSequence) = {LET, PRINT, IF, ε}
+
+FIRST(Statement) = {LET, PRINT, IF}
+
+FIRST(LetStatement) = {LET}
+
+FIRST(PrintStatement) = {PRINT}
+
+FIRST(IfStatement) = {IF}
+
+FIRST(IfBody) = {LET, PRINT, IF, ε}
+
+FIRST(Expression) = {NUMBER, STRING, IDENT, LPAREN, PLUS, MINUS}
+
+FIRST(Comparison) = {NUMBER, STRING, IDENT, LPAREN, PLUS, MINUS}
+
+FIRST(ComparisonTail) = {EQ, NE, LT, GT, LE, GE, ε}
+
+FIRST(Addition) = {NUMBER, STRING, IDENT, LPAREN, PLUS, MINUS}
+
+FIRST(AdditionTail) = {PLUS, MINUS, ε}
+
+FIRST(Multiplication) = {NUMBER, STRING, IDENT, LPAREN, PLUS, MINUS}
+
+FIRST(MultiplicationTail) = {MULTIPLY, DIVIDE, ε}
+
+FIRST(Unary) = {PLUS, MINUS, NUMBER, STRING, IDENT, LPAREN}
+
+FIRST(Power) = {NUMBER, STRING, IDENT, LPAREN}
+
+FIRST(PowerTail) = {POWER, ε}
+
+FIRST(Primary) = {NUMBER, STRING, IDENT, LPAREN}
+
+
+2. FOLLOW SETS
+
+FOLLOW(Program) = {$}
+
+FOLLOW(StatementSequence) = {EOF}
+
+FOLLOW(Statement) = {NEWLINE, EOF}
+
+FOLLOW(LetStatement) = {NEWLINE, EOF}
+
+FOLLOW(PrintStatement) = {NEWLINE, EOF}
+
+FOLLOW(IfStatement) = {NEWLINE, EOF}
+
+FOLLOW(IfBody) = {ENDIF}
+
+FOLLOW(Expression) = {NEWLINE, THEN, RPAREN}
+
+FOLLOW(Comparison) = {NEWLINE, THEN, RPAREN}
+
+FOLLOW(ComparisonTail) = {NEWLINE, THEN, RPAREN}
+
+FOLLOW(Addition) = {EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(AdditionTail) = {EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(Multiplication) = {PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(MultiplicationTail) = {PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(Unary) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(Power) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(PowerTail) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+FOLLOW(Primary) = {POWER, MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+
+
+3. PURPOSE
+
+FIRST identifies the tokens that can begin a grammar rule.
+
+FOLLOW identifies the tokens that can appear after a grammar rule.
+
+These sets help the Recursive Descent Parser
+make parsing decisions.

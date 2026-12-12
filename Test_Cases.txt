@@ -1,62 +1,117 @@
-MINILANG INTERPRETER - TEST CASES
+
+MINILANG TEST CASES
 
 TEST 1: Normal Execution
-Input: LET age = 22
-       PRINT age
-Expected Output: 22
-Status: PASS
+Input:
+LET a = 10
+LET b = 5
+PRINT a + b
+RUN
 
-TEST 2: Lexical Error
-Input: PRINT @
-Expected: Invalid character error
-Status: PASS
+Expected Output:
+15
 
-TEST 3: Syntax Error
-Input: LET marks =
-Expected: Expected expression error
-Status: PASS
+TEST 2: Operator Precedence
+Input:
+PRINT 10 + 5 * 2
+RUN
 
-TEST 4: Operator Precedence
-Input: LET result = 10 + 5 * 2
-Expected Output: 20
-Status: PASS
+Expected Output:
+20
 
-TEST 5: Parentheses
-Input: LET result = (10 + 5) * 2
-Expected Output: 30
-Status: PASS
+TEST 3: Parentheses
+Input:
+PRINT (10 + 5) * 2
+RUN
 
-TEST 6: IF True
-Input: IF marks >= 50 THEN
-       PRINT "Pass"
-       ENDIF
-Expected Output: Pass
-Status: PASS
+Expected Output:
+30
 
-TEST 7: IF False
-Expected: IF body is skipped
-Status: PASS
+TEST 4: Power Operator
+Input:
+PRINT 2 ^ 3
+RUN
+
+Expected Output:
+8
+
+TEST 5: String Output
+Input:
+LET name = "Tehreem"
+PRINT name
+RUN
+
+Expected Output:
+Tehreem
+
+TEST 6: IF True Condition
+Input:
+IF 10 > 5 THEN
+PRINT "Pass"
+ENDIF
+RUN
+
+Expected Output:
+Pass
+
+TEST 7: IF False Condition
+Input:
+IF 5 > 10 THEN
+PRINT "Pass"
+ENDIF
+RUN
+
+Expected Output:
+No output
 
 TEST 8: Nested IF
-Expected Output: Pass, Excellent
-Status: PASS
+Input:
+IF 10 > 5 THEN
+IF 8 > 3 THEN
+PRINT "Excellent"
+ENDIF
+ENDIF
+RUN
 
-TEST 9: String Concatenation
-Expected Output: HelloWorld
-Status: PASS
+Expected Output:
+Excellent
 
-TEST 10: Division
-Expected Output: 4
-Status: PASS
+TEST 9: Division
+Input:
+PRINT 20 / 4
+RUN
 
-TEST 11: Division by Zero
-Expected: Division by zero error
-Status: PASS
+Expected Output:
+5
 
-TEST 12: Undefined Variable
-Expected: Undefined variable error
-Status: PASS
+TEST 10: Division by Zero
+Input:
+PRINT 10 / 0
+RUN
 
-TEST 13: Power Operator
-Expected Output: 8
-Status: PASS
+Expected Output:
+Runtime error: Division by zero
+
+TEST 11: Undefined Variable
+Input:
+PRINT unknown
+RUN
+
+Expected Output:
+Runtime error: Undefined variable
+
+TEST 12: Lexical Error
+Input:
+PRINT @
+RUN
+
+Expected Output:
+Lexical error
+
+TEST 13: Syntax Error
+Input:
+LET marks =
+RUN
+
+Expected Output:
+Syntax error
