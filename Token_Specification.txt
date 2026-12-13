@@ -50,7 +50,7 @@ Example: # This is a comment
 
 12. ERROR HANDLING
 Invalid characters generate lexical errors.
-Invalid number formats generate errors.
+Invalid number formats are rejected by the lexer.
 Unterminated strings generate errors.
 
 NOTE:
