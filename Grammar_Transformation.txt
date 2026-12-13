@@ -41,3 +41,19 @@ suitable for recursive descent parsing.
 
 The transformed grammar helps the parser
 handle operator precedence correctly.
+
+
+4. NOTE
+
+This transformation demonstrates left recursion removal
+for the arithmetic expression grammar.
+
+The complete MiniLang grammar also supports:
+- Unary operators (+, -)
+- Power operator (^)
+- String values
+- Comparison operators
+
+The transformed grammar uses right-recursive tails.
+The parser evaluates arithmetic operations from left to right
+to preserve left associativity.
