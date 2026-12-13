@@ -5,28 +5,31 @@
 CalcLang: A Scanner and Recursive-Descent Interpreter for a Calculator Language
 
 ## Introduction
-CalcLang is a simple interpreter developed in C++.
-It reads MiniLang statements, identifies tokens, parses expressions, and executes instructions.
+CalcLang is a simple interpreter developed in C++17. It reads MiniLang statements, identifies tokens through lexical analysis, parses expressions using a recursive descent parser, and executes instructions.
 
-## Features
+## Project Features
 - Lexical Analysis (Scanner)
 - Token Recognition
 - Recursive Descent Parser
+- Abstract Syntax Tree (AST)
 - Arithmetic Operations
 - Operator Precedence
 - Parentheses Support
+- Power Operator
 - Variables and Symbol Table
 - IF Conditions
+- Nested IF Statements
 - String and Number Support
 - Lexical, Syntax, and Runtime Error Handling
 
-## Technologies
+## Technologies Used
 - C++
 - C++17
 - Visual Studio Code
 - GCC Compiler
 
 ## How to Compile
+
 Open the project folder in the terminal and run:
 
 ```bash
@@ -46,7 +49,6 @@ LET a = 10
 LET b = 5
 LET result = a + b * 2
 PRINT result
-RUN
 ```
 
 ## Expected Output
@@ -56,7 +58,9 @@ RUN
 ```
 
 ## Project Files
+
 - main.cpp
+- README.md
 - sample.min
 - Token_Specification.txt
 - DFA_Transition_Diagram.txt
@@ -65,6 +69,8 @@ RUN
 - FIRST_FOLLOW.txt
 - Test_Cases.txt
 - MiniLang_Flowchart.md
+- TEAM.md
 
 ## Conclusion
-This project demonstrates the basic compiler workflow, including scanning, parsing, and interpretation using C++.
+
+This project demonstrates the basic compiler workflow, including lexical analysis, token recognition, parsing, abstract syntax tree construction, and interpretation using C++17.
