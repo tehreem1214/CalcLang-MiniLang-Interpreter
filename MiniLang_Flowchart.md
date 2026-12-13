@@ -4,7 +4,7 @@ flowchart TD
     B --> C[Lexical Analyzer / Scanner]
     C --> D[Tokens]
     D --> E[Recursive Descent Parser]
-    E --> F[Expression Parsing and AST]
+    E --> F[Expression Parsing]
     F --> G[Interpreter / Evaluation]
     G --> H[Symbol Table]
     H --> I[Display Output]
