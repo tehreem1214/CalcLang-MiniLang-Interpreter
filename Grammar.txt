@@ -1,5 +1,5 @@
 
-MINILANG GRAMMAR
+CALCLANG - MINILANG GRAMMAR
 
 1. PROGRAM STRUCTURE
 
@@ -7,7 +7,7 @@ Program → NEWLINE* StatementList EOF
 
 StatementList → Statement (NEWLINE+ Statement)* NEWLINE*
               | ε
-                  
+
 
 2. STATEMENTS
 
@@ -15,7 +15,7 @@ Statement → LetStatement
           | PrintStatement
           | IfStatement
 
-LetStatement → LET IDENT = Expression
+LetStatement → LET IDENT ASSIGN Expression
 
 PrintStatement → PRINT Expression
 
@@ -23,7 +23,8 @@ IfStatement → IF Expression THEN NEWLINE NEWLINE*
               IfBody
               ENDIF
 
-IfBody → (Statement NEWLINE+)* 
+IfBody → (Statement NEWLINE+)*
+
 
 3. EXPRESSIONS
 
@@ -34,35 +35,72 @@ Comparison → Addition ComparisonTail
 ComparisonTail → ComparisonOperator Addition ComparisonTail
                | ε
 
-ComparisonOperator → ==
-                    | !=
-                    | <
-                    | >
-                    | <=
-                    | >=
+ComparisonOperator → EQ
+                   | NE
+                   | LT
+                   | GT
+                   | LE
+                   | GE
+
+
+4. ADDITION AND SUBTRACTION
 
 Addition → Multiplication AdditionTail
 
-AdditionTail → + Multiplication AdditionTail
-             | - Multiplication AdditionTail
+AdditionTail → PLUS Multiplication AdditionTail
+             | MINUS Multiplication AdditionTail
              | ε
+
+
+5. MULTIPLICATION AND DIVISION
 
 Multiplication → Unary MultiplicationTail
 
-MultiplicationTail → * Unary MultiplicationTail
-                   | / Unary MultiplicationTail
+MultiplicationTail → MULTIPLY Unary MultiplicationTail
+                   | DIVIDE Unary MultiplicationTail
                    | ε
 
-Unary → + Unary
-      | - Unary
+
+6. UNARY OPERATORS
+
+Unary → PLUS Unary
+      | MINUS Unary
       | Power
+
+
+7. POWER OPERATOR
 
 Power → Primary PowerTail
 
-PowerTail → ^ Unary
+PowerTail → POWER Unary
           | ε
+
+
+8. PRIMARY EXPRESSIONS
 
 Primary → NUMBER
         | STRING
         | IDENT
-        | ( Expression )
+        | LPAREN Expression RPAREN
+
+
+9. TERMINAL SYMBOLS
+
+LET, PRINT, IF, THEN, ENDIF
+NUMBER, STRING, IDENT
+PLUS, MINUS, MULTIPLY, DIVIDE, POWER
+ASSIGN, EQ, NE, LT, GT, LE, GE
+LPAREN, RPAREN
+NEWLINE, EOF
+
+
+10. NOTES
+
+- The grammar describes the MiniLang language.
+- The grammar removes left recursion from expression rules.
+- Operator precedence is handled through separate grammar levels.
+- Multiplication and division have higher precedence than addition and subtraction.
+- Power operator supports right associativity.
+- Parentheses allow grouped expressions.
+- IF statements support nested IF blocks.
+- NEWLINE separates statements.
