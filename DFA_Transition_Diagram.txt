@@ -1,9 +1,10 @@
 
-MINILANG DFA TRANSITION DIAGRAM
+CALCLANG - MINILANG DFA TRANSITION DIAGRAM
 
 START STATE: S0
 
 1. IDENTIFIER
+
 S0 -- Letter or _ --> S1
 S1 -- Letter, Digit or _ --> S1
 S1 -- Other Character --> ACCEPT IDENTIFIER
@@ -11,7 +12,9 @@ S1 -- Other Character --> ACCEPT IDENTIFIER
 After recognition, check whether the identifier is a keyword:
 LET, PRINT, IF, THEN, ENDIF.
 
+
 2. NUMBER
+
 S0 -- Digit --> S2
 S2 -- Digit --> S2
 S2 -- Decimal Point --> S3
@@ -21,7 +24,9 @@ S2/S4 -- Other Character --> ACCEPT NUMBER
 
 A decimal point without a following digit is an error.
 
+
 3. STRING
+
 S0 -- " --> S5
 S5 -- Normal Character --> S5
 S5 -- Backslash --> S6
@@ -29,6 +34,7 @@ S6 -- n, t, " or \ --> S5
 S5 -- Closing " --> ACCEPT STRING
 
 Newline or EOF before closing quote gives an error.
+
 
 4. OPERATORS
 
@@ -48,19 +54,28 @@ S9 -- Other --> ACCEPT < or >
 
 
 5. PARENTHESES
+
 S0 -- ( --> ACCEPT LPAREN
 S0 -- ) --> ACCEPT RPAREN
 
+
 6. WHITESPACE
+
 S0 -- Space, Tab, CR --> IGNORE
 
+
 7. NEWLINE
+
 S0 -- Newline --> ACCEPT NEWLINE
 
+
 8. COMMENT
+
 S0 -- # --> S10
 S10 -- Any character except newline --> S10
 S10 -- Newline --> ACCEPT NEWLINE
 
+
 9. INVALID CHARACTER
+
 S0 -- Invalid character --> LEXICAL ERROR
