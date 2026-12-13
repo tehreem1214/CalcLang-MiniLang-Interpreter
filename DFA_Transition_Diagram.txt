@@ -31,6 +31,7 @@ S5 -- Closing " --> ACCEPT STRING
 Newline or EOF before closing quote gives an error.
 
 4. OPERATORS
+
 S0 -- +, -, *, /, ^ --> ACCEPT OPERATOR
 
 S0 -- = --> S7
@@ -39,11 +40,12 @@ S7 -- Other --> ACCEPT =
 
 S0 -- ! --> S8
 S8 -- = --> ACCEPT !=
-S8 -- Other --> ERROR
+S8 -- Other --> LEXICAL ERROR
 
 S0 -- < or > --> S9
 S9 -- = --> ACCEPT <= or >=
 S9 -- Other --> ACCEPT < or >
+
 
 5. PARENTHESES
 S0 -- ( --> ACCEPT LPAREN
