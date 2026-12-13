@@ -5,7 +5,7 @@ MINILANG FIRST AND FOLLOW SETS
 
 FIRST(Program) = {NEWLINE, LET, PRINT, IF, EOF}
 
-FIRST(StatementSequence) = {LET, PRINT, IF, ε}
+FIRST(StatementList) = {LET, PRINT, IF, ε}
 
 FIRST(Statement) = {LET, PRINT, IF}
 
@@ -44,7 +44,7 @@ FIRST(Primary) = {NUMBER, STRING, IDENT, LPAREN}
 
 FOLLOW(Program) = {$}
 
-FOLLOW(StatementSequence) = {EOF}
+FOLLOW(StatementList) = {EOF}
 
 FOLLOW(Statement) = {NEWLINE, EOF}
 
@@ -56,27 +56,27 @@ FOLLOW(IfStatement) = {NEWLINE, EOF}
 
 FOLLOW(IfBody) = {ENDIF}
 
-FOLLOW(Expression) = {NEWLINE, THEN, RPAREN}
+FOLLOW(Expression) = {NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(Comparison) = {NEWLINE, THEN, RPAREN}
+FOLLOW(Comparison) = {NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(ComparisonTail) = {NEWLINE, THEN, RPAREN}
+FOLLOW(ComparisonTail) = {NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(Addition) = {EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(Addition) = {EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(AdditionTail) = {EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(AdditionTail) = {EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(Multiplication) = {PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(Multiplication) = {PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(MultiplicationTail) = {PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(MultiplicationTail) = {PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(Unary) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(Unary) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(Power) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(Power) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(PowerTail) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(PowerTail) = {MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
-FOLLOW(Primary) = {POWER, MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, THEN, RPAREN}
+FOLLOW(Primary) = {POWER, MULTIPLY, DIVIDE, PLUS, MINUS, EQ, NE, LT, GT, LE, GE, NEWLINE, EOF, THEN, RPAREN}
 
 
 3. PURPOSE
@@ -85,5 +85,4 @@ FIRST identifies the tokens that can begin a grammar rule.
 
 FOLLOW identifies the tokens that can appear after a grammar rule.
 
-These sets help the Recursive Descent Parser
-make parsing decisions.
+These sets help the Recursive Descent Parser make parsing decisions.
