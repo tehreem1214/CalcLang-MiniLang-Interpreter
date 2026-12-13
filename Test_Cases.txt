@@ -11,6 +11,7 @@ RUN
 Expected Output:
 15
 
+
 TEST 2: Operator Precedence
 Input:
 PRINT 10 + 5 * 2
@@ -18,6 +19,7 @@ RUN
 
 Expected Output:
 20
+
 
 TEST 3: Parentheses
 Input:
@@ -27,6 +29,7 @@ RUN
 Expected Output:
 30
 
+
 TEST 4: Power Operator
 Input:
 PRINT 2 ^ 3
@@ -34,6 +37,7 @@ RUN
 
 Expected Output:
 8
+
 
 TEST 5: String Output
 Input:
@@ -43,6 +47,7 @@ RUN
 
 Expected Output:
 Tehreem
+
 
 TEST 6: IF True Condition
 Input:
@@ -54,6 +59,7 @@ RUN
 Expected Output:
 Pass
 
+
 TEST 7: IF False Condition
 Input:
 IF 5 > 10 THEN
@@ -63,6 +69,7 @@ RUN
 
 Expected Output:
 No output
+
 
 TEST 8: Nested IF
 Input:
@@ -76,6 +83,7 @@ RUN
 Expected Output:
 Excellent
 
+
 TEST 9: Division
 Input:
 PRINT 20 / 4
@@ -84,13 +92,15 @@ RUN
 Expected Output:
 5
 
+
 TEST 10: Division by Zero
 Input:
 PRINT 10 / 0
 RUN
 
 Expected Output:
-Runtime error: Division by zero
+ERROR: Division by zero
+
 
 TEST 11: Undefined Variable
 Input:
@@ -98,7 +108,8 @@ PRINT unknown
 RUN
 
 Expected Output:
-Runtime error: Undefined variable
+ERROR: Undefined variable: unknown
+
 
 TEST 12: Lexical Error
 Input:
@@ -106,7 +117,8 @@ PRINT @
 RUN
 
 Expected Output:
-Lexical error
+ERROR: Invalid character: @ at line 1
+
 
 TEST 13: Syntax Error
 Input:
@@ -114,4 +126,4 @@ LET marks =
 RUN
 
 Expected Output:
-Syntax error
+ERROR: Expected expression at line 1
