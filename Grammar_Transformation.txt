@@ -1,4 +1,5 @@
-MINILANG GRAMMAR TRANSFORMATION
+
+CALCLANG - MINILANG GRAMMAR TRANSFORMATION
 
 1. ORIGINAL GRAMMAR (WITH LEFT RECURSION)
 
@@ -11,7 +12,7 @@ Term → Term * Factor
      | Factor
 
 Factor → NUMBER
-       | IDENTIFIER
+       | IDENT
        | ( Expression )
 
 
@@ -30,7 +31,7 @@ TermTail → * Factor TermTail
          | ε
 
 Factor → NUMBER
-       | IDENTIFIER
+       | IDENT
        | ( Expression )
 
 
@@ -55,5 +56,5 @@ The complete MiniLang grammar also supports:
 - Comparison operators
 
 The transformed grammar uses right-recursive tails.
-The parser evaluates arithmetic operations from left to right
-to preserve left associativity.
+The parser evaluates addition, subtraction, multiplication,
+and division from left to right to preserve left associativity.
