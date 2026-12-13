@@ -58,3 +58,38 @@ The complete MiniLang grammar also supports:
 The transformed grammar uses right-recursive tails.
 The parser evaluates addition, subtraction, multiplication,
 and division from left to right to preserve left associativity.
+
+
+5. LEFT FACTORING
+
+Left factoring is a grammar transformation technique
+used to remove common prefixes from production rules.
+
+In the original grammar, the Expression productions
+share the common prefix Expression:
+
+Expression → Expression + Term
+           | Expression - Term
+
+After factoring the common prefix:
+
+Expression → Expression ExpressionTail | Term
+
+ExpressionTail → + Term | - Term
+
+Similarly, the Term productions share the common
+prefix Term:
+
+Term → Term TermTail | Factor
+
+TermTail → * Factor | / Factor
+
+The transformed grammar separates the common prefixes
+into tail non-terminals.
+
+After applying left recursion removal, the final
+grammar becomes suitable for recursive descent parsing.
+
+Therefore, left factoring and left recursion removal
+help organize the grammar for parser implementation.
+
