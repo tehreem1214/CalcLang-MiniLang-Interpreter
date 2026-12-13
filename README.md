@@ -37,6 +37,7 @@ g++ -std=c++17 main.cpp -o main.exe
 
 ```bash
 .\main.exe
+```
 
 ## Sample Program
 
