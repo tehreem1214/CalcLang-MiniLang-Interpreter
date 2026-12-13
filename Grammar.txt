@@ -3,10 +3,11 @@ MINILANG GRAMMAR
 
 1. PROGRAM STRUCTURE
 
-Program → NEWLINE* StatementSequence EOF
+Program → NEWLINE* StatementList EOF
 
-StatementSequence → Statement NEWLINE* StatementSequence
-                  | ε
+StatementList → Statement (NEWLINE+ Statement)* NEWLINE*
+              | ε
+                  
 
 2. STATEMENTS
 
@@ -22,8 +23,7 @@ IfStatement → IF Expression THEN NEWLINE NEWLINE*
               IfBody
               ENDIF
 
-IfBody → Statement NEWLINE NEWLINE* IfBody
-       | ε
+IfBody → (Statement NEWLINE+)* 
 
 3. EXPRESSIONS
 
