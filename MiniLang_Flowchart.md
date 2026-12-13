@@ -1,10 +1,13 @@
 
+# MiniLang Interpreter Flowchart
+
+```mermaid
 flowchart TD
     A([Start]) --> B[MiniLang Source Code]
     B --> C[Lexical Analyzer / Scanner]
     C --> D[Tokens]
     D --> E[Recursive Descent Parser]
-    E --> F[Expression Parsing]
+    E --> F[Abstract Syntax Tree]
     F --> G[Interpreter / Evaluation]
     G --> H[Symbol Table]
     H --> I[Display Output]
@@ -17,3 +20,4 @@ flowchart TD
     K --> N([Error Message])
     L --> N
     M --> N
+```
